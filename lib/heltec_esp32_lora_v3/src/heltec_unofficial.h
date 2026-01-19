@@ -130,11 +130,11 @@ const uint8_t scaled_voltage[100] = {
       Print &b;
   };
 
-  #ifdef HELTEC_WIRELESS_STICK
-    #define DISPLAY_GEOMETRY GEOMETRY_64_32
-  #else
+  //#ifdef HELTEC_WIRELESS_STICK
+  //  #define DISPLAY_GEOMETRY GEOMETRY_64_32
+  //#else
     #define DISPLAY_GEOMETRY GEOMETRY_128_64
-  #endif
+  //#endif
   SSD1306Wire display(0x3c, SDA_OLED, SCL_OLED, DISPLAY_GEOMETRY);
   PrintSplitter both(Serial, display);
 #else
@@ -426,7 +426,7 @@ void heltec_loop() {
   button.update();
   #ifdef HELTEC_POWER_BUTTON
     // Power off button checking
-    if (button.pressedFor(1000)) {
+    if (button.pressedFor(3000)) {
       #ifndef HELTEC_NO_DISPLAY_INSTANCE
         // Visually confirm it's off so user releases button
         display.displayOff();
